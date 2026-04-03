@@ -1,7 +1,7 @@
 .container-upload-sample-table {
-  width: 90dvw;
+  width: 95dvw;
   height: 90dvh;
-  background-color: #f7f7f0;
+  background-color: #ecece4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,4 +40,27 @@
   justify-content: center;
   padding: 20px;
   text-align: center;
+}
+
+.upload-sample-table-window.dragging {
+  border: 3px dashed #7a7e71;
+  background-color: #ebede4;
+}
+
+.text-upload {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: #4a4d44;
+  margin-top: 20px;
+  max-width: 400px;
+}
+
+.icon-upload {
+  color: #7a7e71;
+  transition: transform 0.3s ease;
+}
+
+.upload-sample-table-window:hover .icon-upload {
+  transform: translateY(-5px);
 }

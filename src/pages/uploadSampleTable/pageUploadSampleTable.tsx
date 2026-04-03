@@ -3,6 +3,7 @@ import { IoMdCloudUpload } from "react-icons/io";
 import { useState } from 'react';
 import * as XLSX from 'xlsx';
 import './pageUploadSampleTable.css';
+import React from 'react';
 
 interface ColumnMetadata {
   name: string;
@@ -76,15 +77,6 @@ function PageUploadSampleTable() {
         const columns: ColumnMetadata[] = Object.keys(firstRow).map((key) => {
           const value = firstRow[key];
           let inferredType = typeof value;
-
-          if (inferredType === 'number') {
-            inferredType = 'number'
-          } else if (inferredType === 'string') {
-            inferredType = 'string';
-          } else if (inferredType === 'boolean') {
-            inferredType = 'boolean';
-          }
-
           return { name: key, type: inferredType, sampleValue: value };
         });
 
@@ -103,6 +95,12 @@ function PageUploadSampleTable() {
     return currentFileId;
   };
 
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handleClick = () => {
+    fileInputRef.current?.click();
+  };
+
   return ( 
     <div className="container-upload-sample-table">
       <div 
@@ -112,13 +110,20 @@ function PageUploadSampleTable() {
         onDrop={handleDrop}
       >
         <header className="header-sample-table"/>
-        <main className="content-page">
-          <div className="upload-info">
+          <main className="content-page" onClick={handleClick} style={{ cursor: 'pointer' }}>
+            <input 
+              type="file" 
+              hidden 
+              ref={fileInputRef} 
+              onChange={(e) => e.target.files && uploadFile(e.target.files[0])}
+              accept=".csv, .xlsx, .xls"
+            />
+            <div className="upload-info">
             <IconContext.Provider value={{ size: "120px" }}>
               <IoMdCloudUpload className={`icon-upload ${loading ? 'spinning' : ''}`}/>
             </IconContext.Provider>
-            <p className="text-upload"> 
-              {loading ? "Processando arquivo..." : "Upload a sample CSV or Excel file containing the columns to generate the SQL."}
+            <p className="text-upload">
+              Drag and drop or browse your excel file
             </p>
           </div>
         </main>
